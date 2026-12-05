@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="Jurnal trading dan aplikasi survei PBB yang dapat digunakan offline.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Ruang Kerja</title>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><img src="./icons/icon-192.png" alt="" width="48" height="48"><div><h1>Ruang Kerja</h1><p>Jurnal trading &amp; survei PBB</p></div></div>
+      <button class="install" id="install" hidden>Pasang aplikasi</button>
+    </header>
+    <section class="intro"><span class="eyebrow">RUANG KERJA OFFLINE</span><h2>Semua alat kerja, satu tempat.</h2><p>Pilih aplikasi untuk mulai. Setelah situs dibuka sekali saat online, aplikasi dapat dimuat kembali ketika koneksi terputus.</p></section>
+    <section class="apps" aria-label="Daftar aplikasi">
+      <a class="app-card trading" href="./apps/trading-journal.html"><div class="app-icon">↗</div><div class="app-copy"><span class="tag">JURNAL</span><h3>Trading Journal</h3><p>Catat rencana dan hasil trade, lalu tinjau performa dari dashboard.</p><span class="open">Buka jurnal <b>→</b></span></div></a>
+      <a class="app-card survey" href="./apps/survey-pbb.html"><div class="app-icon">⌂</div><div class="app-copy"><span class="tag">SURVEI</span><h3>Survei PBB</h3><p>Input dan kelola data survei dengan formulir lapangan yang responsif.</p><span class="open">Buka survei <b>→</b></span></div></a>
+    </section>
+    <aside class="note"><span class="dot"></span><div><strong>Data tersimpan di browser ini</strong><p>Catatan tiap aplikasi bersifat lokal pada perangkat dan browser yang digunakan. Gunakan fitur cadangan di dalam aplikasi untuk memindahkannya.</p></div></aside>
+    <footer>Ruang Kerja · versi offline</footer>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+    let deferredInstall;
+    const installButton = document.getElementById('install');
+    window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); deferredInstall = event; installButton.hidden = false; });
+    installButton.addEventListener('click', async () => { if (!deferredInstall) return; deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; installButton.hidden = true; });
+  </script>
+</body>
+</html>
